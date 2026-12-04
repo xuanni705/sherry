@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>許願烤肉 · 採買清單</title>
+<style>
+:root{--bg:#fff8f0;--card:#fff;--ink:#3a2a22;--mute:#8a766a;--line:#f0e0d2;--acc:#e8572a;--acc2:#ffe3d6;--ok:#2e9e5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1612;--card:#2a201a;--ink:#f5e8de;--mute:#b09a8c;--line:#43332a;--acc:#ff7a4d;--acc2:#4a2c20;--ok:#5fd08a}}
+:root[data-theme="dark"]{--bg:#1d1612;--card:#2a201a;--ink:#f5e8de;--mute:#b09a8c;--line:#43332a;--acc:#ff7a4d;--acc2:#4a2c20;--ok:#5fd08a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5;padding-bottom:90px}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 2px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--acc2);color:var(--acc);font-size:22px;font-weight:700;cursor:pointer}
+.stepper b{font-size:22px;min-width:28px;text-align:center}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+h2{font-size:16px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.item{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.item .e{font-size:26px;display:block}
+.item .n{font-weight:600;font-size:14px}
+.item .q{font-size:12px;color:var(--mute)}
+.item .h{position:absolute;top:8px;right:10px;font-size:18px;opacity:.3}
+.item.on{border-color:var(--acc);background:var(--acc2)}
+.item.on .h{opacity:1}
+.add{display:flex;gap:8px}
+.add input{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.btn{padding:10px 16px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:var(--acc2);color:var(--acc)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.li:last-child{border-bottom:0}
+.li .c{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff;flex:none}
+.li.done .c{background:var(--ok);border-color:var(--ok)}
+.li.done .t{text-decoration:line-through;color:var(--mute)}
+.li .t{flex:1}
+.li .a{color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar .in span{flex:1;font-size:14px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.x{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔥 許願烤肉</h1>
+  <p class="sub">點你想吃的來許願，自動算出要買多少！</p>
+
+  <div class="box"><div class="row"><b>👨 大人</b><div class="stepper"><button id="am">−</button><b id="na">4</b><button id="ap">+</button></div></div>
+<div class="row" style="margin-top:10px"><b>🧒 小孩</b><div class="stepper"><button id="km">−</button><b id="nk">2</b><button id="kp">+</button></div></div>
+<div class="sub" style="margin:10px 0 0">小孩以半份計算，啤酒只算大人。有人調整人數，大家的份量都會同步更新。<br><span id="st">💾 僅存在這支手機</span></div></div>
+
+  <div class="tabs"><button id="t1" class="on">許願清單</button><button id="t2">購物清單 (<span id="cnt">0</span>)</button></div>
+
+  <div id="v1"></div>
+  <div id="ab"><h2>✏️ 其他想吃的</h2><div class="box add"><input id="ci" placeholder="例如：烤玉米筍、麻糬"><button class="btn" id="ca">加入</button></div></div>
+  <div id="v2" hidden></div>
+</div>
+
+<div class="bar"><div class="in"><span id="sum"></span><button class="btn ghost" id="copy">複製清單</button></div></div>
+
+<script>
+var DATA=[
+["🥩 肉類",[["豬五花","🥓",150,"g"],["梅花豬肉片","🥩",150,"g"],["牛肉片","🥩",120,"g"],["雞腿肉","🍗",100,"g"],["雞翅","🍗",1.5,"支"],["香腸","🌭",1.5,"條"],["培根","🥓",2,"片"]]],
+["🦐 海鮮",[["白蝦","🦐",3,"隻"],["透抽","🦑",80,"g"],["蛤蜊","🐚",100,"g"],["花枝丸","🍢",3,"顆"]]],
+["🥬 蔬菜菇類",[["玉米","🌽",0.5,"根"],["青椒","🫑",0.3,"顆"],["香菇","🍄",2,"朵"],["金針菇","🍄",50,"g"],["高麗菜","🥬",80,"g"],["茄子","🍆",0.3,"條"],["洋蔥","🧅",0.3,"顆"]]],
+["🍞 主食點心",[["吐司","🍞",1,"片"],["地瓜","🍠",0.5,"條"],["米血糕","🍡",1,"支"],["年糕","🍡",2,"塊"],["棉花糖","🍬",3,"顆"],["起司片","🧀",1,"片"]]],
+["🧂 醬料調味",[["烤肉醬","🍯",0.15,"瓶"],["檸檬","🍋",0.2,"顆"],["蒜頭","🧄",0.5,"顆"],["奶油","🧈",10,"g"],["胡椒鹽","🧂",0.1,"罐"]]],
+["🍺 飲料",[["啤酒","🍺",2,"罐","a"],["汽水","🥤",1,"罐"],["麥茶／水","💧",500,"ml"],["冰塊","🧊",0.3,"袋"]]],
+["🔥 器具耗材",[["木炭","🔥",0.35,"kg"],["點火塊","🧨",0.15,"盒"],["鋁箔紙","📦",0.1,"捲"],["竹籤","🍢",3,"支"],["紙盤","🍽️",2,"個"],["衛生紙","🧻",0.1,"包"],["垃圾袋","🗑️",0.1,"包"],["烤肉夾","🥢",0,"組"]]]
+];
+var A=4,K=2,N=5,wish={},done={},custom=[],tab=1,items=null,cfg=null,live=false;
+try{var s=JSON.parse(localStorage.getItem("bbq2")||"{}");if(s.A!=null)A=s.A;if(s.K!=null)K=s.K;wish=s.wish||{};done=s.done||{};custom=s.custom||[]}catch(e){}
+function save(){if(live)return;try{localStorage.setItem("bbq2",JSON.stringify({A:A,K:K,wish:wish,done:done,custom:custom}))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function qty(it){var p=it[2],u=it[3];if(p===0)return "1 "+u;var v=p*(it[4]==="a"?A:N);
+ if(u==="g"){v=Math.ceil(v/50)*50;return v>=1000?(v/1000).toFixed(1)+" kg":v+" g"}
+ if(u==="ml"){v=Math.ceil(v/500)*500;return v>=1000?(v/1000)+" L":v+" ml"}
+ if(u==="kg"){return (Math.ceil(v*2)/2)+" kg"}
+ return Math.max(1,Math.ceil(v-0.0001))+" "+u}
+function all(){var a=[];DATA.forEach(function(c){c[1].forEach(function(i){a.push(i)})});return a}
+function r1(){var h="";
+ DATA.forEach(function(c){h+="<h2>"+c[0]+"</h2><div class=grid>";
+  c[1].forEach(function(i){var on=wish[i[0]]?" on":"";
+   h+="<button class='item"+on+"' data-k='"+i[0]+"'><span class=h>♥</span><span class=e>"+i[1]+"</span><span class=n>"+i[0]+"</span><span class=q>"+qty(i)+"</span></button>"});
+  h+="</div>"});
+ 
+ document.getElementById("v1").innerHTML=h}
+function list(){var a=[];all().forEach(function(i){if(wish[i[0]])a.push({k:i[0],e:i[1],q:qty(i)})});
+ custom.forEach(function(c){a.push({k:"c:"+c.id,n:c.name,e:"📝",q:"",c:c.id})});return a}
+function r2(){var a=list(),h="";
+ if(!a.length)h="<div class=empty>還沒有許願～<br>回到「許願清單」點選想吃的 🍖</div>";
+ else{h="<div class=box>";a.forEach(function(i){var d=done[i.k]?" done":"";
+  h+="<div class='li"+d+"' data-d='"+i.k+"'><span class=c>"+(done[i.k]?"✓":"")+"</span><span class=t>"+i.e+" "+esc(i.n||i.k)+"</span><span class=a>"+i.q+"</span>"+(i.c!==undefined?"<button class=x data-r='"+i.c+"'>✕</button>":"")+"</div>"});
+  h+="</div><button class='btn ghost' id=clr style='width:100%'>清除已勾選</button>"}
+ document.getElementById("v2").innerHTML=h}
+function upd(){var a=list(),dn=a.filter(function(i){return done[i.k]}).length;
+ N=A+K*0.5;document.getElementById("na").textContent=A;document.getElementById("nk").textContent=K;document.getElementById("cnt").textContent=a.length;
+ document.getElementById("sum").textContent=a.length?"已許願 "+a.length+" 項・已買 "+dn:"點選想吃的開始許願";
+ r1();r2();document.getElementById("v1").hidden=tab!==1;document.getElementById("ab").hidden=tab!==1;document.getElementById("v2").hidden=tab!==2;
+ document.getElementById("t1").className=tab===1?"on":"";document.getElementById("t2").className=tab===2?"on":"";save()}
+document.addEventListener("click",function(e){var t=e.target,b;
+ if(t.id==="ap"||t.id==="am"||t.id==="kp"||t.id==="km"){setCount(t.id);return}
+ 
+ if(t.id==="t1"){tab=1;upd();return}
+ if(t.id==="t2"){tab=2;upd();return}
+ if(t.id==="ca"){var v=document.getElementById("ci").value.trim();if(v){addCustom(v);document.getElementById("ci").value=""}return}
+ if(t.id==="clr"){clearDone();return}
+ if(t.id==="copy"){var a=list().map(function(i){return "☐ "+i.e+" "+(i.n||i.k)+(i.q?" "+i.q:"")});
+  var txt="🔥 烤肉採買清單（"+A+" 大 "+K+" 小）\n"+(a.join("\n")||"（尚未許願）");
+  try{navigator.clipboard.writeText(txt).then(function(){t.textContent="已複製 ✓"},function(){t.textContent="請手動複製"})}catch(x){t.textContent="請手動複製"}
+  setTimeout(function(){t.textContent="複製清單"},1500);return}
+ b=t.closest("[data-r]");if(b){delCustom(b.dataset.r);return}
+ b=t.closest("[data-k]");if(b){toggleWish(b.dataset.k);return}
+ b=t.closest("[data-d]");if(b){toggleDone(b.dataset.d);return}
+});
+var ID={};all().forEach(function(i,x){ID["w"+x]=i[0]});
+function did(k){var r=null;all().forEach(function(i,x){if(i[0]===k)r="w"+x});return r}
+function st(m){document.getElementById("st").textContent=m}
+function fail(){st("⚠️ 無法同步，請確認已登入並有編輯權限")}
+function setCount(id){var a=A,k=K;if(id==="ap")a=Math.min(50,a+1);if(id==="am")a=Math.max(0,a-1);if(id==="kp")k=Math.min(50,k+1);if(id==="km")k=Math.max(0,k-1);if(a+k<1)return;A=a;K=k;upd();if(live)cfg.set({adults:a,kids:k}).catch(fail)}
+function toggleWish(k){var on=!wish[k];if(on)wish[k]=1;else{delete wish[k];delete done[k]}upd();if(live)items.doc(did(k)).set({wish:on,done:false}).catch(fail)}
+function toggleDone(k){var on=!done[k];if(on)done[k]=1;else delete done[k];upd();if(!live)return;var p=k.indexOf("c:")===0?items.doc(k.slice(2)).update({done:on}):items.doc(did(k)).set({wish:true,done:on});p.catch(fail)}
+function addCustom(v){v=v.slice(0,30);if(live)items.add({custom:true,name:v,done:false}).catch(fail);else{custom.push({id:"L"+Date.now(),name:v});upd()}}
+function delCustom(id){if(live)items.doc(id).delete().catch(fail);else{custom=custom.filter(function(c){return c.id!==id});delete done["c:"+id];upd()}}
+function clearDone(){Object.keys(done).forEach(function(k){if(k.indexOf("c:")===0)delCustom(k.slice(2));else{delete wish[k];delete done[k];if(live)items.doc(did(k)).set({wish:false,done:false}).catch(fail)}});upd()}
+(function(){try{if(!window.claude||!claude.use)return;claude.use("db").then(function(db){if(!db)return;items=db.collection("items");cfg=db.doc("cfg/people");live=true;st("🟢 即時同步中：朋友打開同一個連結就能一起許願");
+cfg.onSnapshot(function(s){var v=s.exists?s.data():null;if(v){A=v.adults|0;K=v.kids|0}upd()},fail);
+items.onSnapshot(function(sn){wish={};done={};custom=[];sn.docs.forEach(function(d){var v=d.data()||{};if(v.custom){custom.push({id:d.id,name:String(v.name||"")});if(v.done)done["c:"+d.id]=1}else{var nm=ID[d.id];if(nm){if(v.wish)wish[nm]=1;if(v.wish&&v.done)done[nm]=1}}});upd()},fail)}).catch(function(){})}catch(e){}})();
+upd();
+</script>
+</body>
+</html>
