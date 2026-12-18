@@ -48,8 +48,8 @@ h1{margin:4px 0 2px;text-align:center;color:var(--head);font-size:26px;letter-sp
 .c{aspect-ratio:1;border-radius:50%;background:var(--cell);color:var(--ink);opacity:.55;display:flex;align-items:center;justify-content:center;font-family:Arial,"Helvetica Neue","Noto Sans TC",sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:15px}
 .c.on{opacity:1;color:#fff;background:var(--col);box-shadow:inset -2px -3px 4px rgba(0,0,0,.2)}
 .c.last{outline:3px solid var(--gold);outline-offset:1px}
-.hist{font-size:14px;line-height:1.9;text-align:center;word-break:break-all}
-.hist span{display:inline-block;margin:0;color:var(--head);font-family:Arial,"Helvetica Neue","Noto Sans TC",sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:16px}
+.hist{font-size:34px;line-height:1.6;text-align:center;word-break:break-all}
+.hist span{display:inline-block;margin:0;color:#2F6FE4;font-family:Arial,"Helvetica Neue","Noto Sans TC",sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:40px}
 h2{margin:0 0 10px;font-size:15px;color:var(--head);text-align:center;letter-spacing:3px}
 </style>
 </head>
@@ -114,7 +114,7 @@ function render(){
   $('cnt').textContent=drawn.length;
   $('left').textContent=total-drawn.length;
   $('n').value=total;
-  $('hist').innerHTML=drawn.length?drawn.map(n=>`<span style="color:${COL[letter(n)]}">${n}</span>`).join('、'):'尚未開抽';
+  $('hist').innerHTML=drawn.length?drawn.map(n=>`<span>${n}</span>`).join('、'):'尚未開抽';
   const big=$('big');
   if(last){big.style.background=COL[letter(last)];big.innerHTML=`<div class="L">本次號碼</div><div class="N">${last}</div>`}
   else{big.style.background='var(--line)';big.innerHTML='<div class="L">本次號碼</div><div class="N">?</div>'}
