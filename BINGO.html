@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>北港仁一尾牙賓果機</title>
+<meta name="claude:search" content="北港仁一尾牙、聚會用的賓果抽球機。可設定球數（最多 75 顆），每按一次抽出一顆不重複的號碼球，並顯示已抽號碼表。外觀是喜氣的紅色搭配金色，類似線上賓果機、樂透抽球機。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#FFF8F0;--card:#fff;--ink:#5A3A32;--head:#B3201F;--line:#EBC3B0;--gold:#C9962E;--fog:#F7CFC4;--brand:#D6322C;--cell:#FBEAE3;--top:#FBD9CC;
+  --B:#D6322C;--I:#D6322C;--N:#D6322C;--G:#D6322C;--O:#D6322C;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#231819;--card:#2E2224;--ink:#F5E6DC;--head:#FFB3A6;--line:#6A3C3A;--gold:#E6C277;--fog:#5A2A2A;--brand:#D6322C;--cell:#3A2A2C;--top:#4A1D1F}
+}
+:root[data-theme="dark"]{--bg:#231819;--card:#2E2224;--ink:#F5E6DC;--head:#FFB3A6;--line:#6A3C3A;--gold:#E6C277;--fog:#5A2A2A;--brand:#D6322C;--cell:#3A2A2C;--top:#4A1D1F}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(180deg,var(--top),var(--bg) 260px);color:var(--ink);font-family:"Noto Serif TC",serif;display:flex;justify-content:center}
+.wrap{width:100%;max-width:520px;padding:18px 16px 40px}
+h1{margin:4px 0 2px;text-align:center;color:var(--head);font-size:26px;letter-spacing:4px}
+.sub{text-align:center;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:3px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.set{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:15px}
+.set input{width:76px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;font-size:18px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn2{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+.btn2.warn{background:#8E1F1F;border-color:#8E1F1F}
+.stage{display:flex;flex-direction:column;align-items:center}
+.cage{position:relative;width:230px;height:230px;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),var(--fog));overflow:hidden}
+.mini{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.5);animation:roam calc(var(--d)*var(--k,1)) ease-in-out infinite alternate}
+.cage.shake{--k:.1}
+@keyframes roam{0%{transform:translate(var(--ax),var(--ay))}50%{transform:translate(var(--bx),var(--by)) rotate(180deg)}100%{transform:translate(var(--cx),var(--cy)) rotate(360deg)}}
+.big{margin:16px 0 6px;width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:var(--line);box-shadow:inset -8px -10px 16px rgba(0,0,0,.2),inset 8px 8px 14px rgba(255,255,255,.45),0 8px 18px rgba(0,0,0,.12);font-family:"Cormorant Garamond",serif}
+.big .L{font-size:26px;letter-spacing:8px;line-height:1;margin-bottom:4px}
+.big .N{font-size:112px;font-weight:700;line-height:1;text-shadow:0 3px 8px rgba(0,0,0,.25)}
+.big{width:100%;height:190px;border-radius:22px;border:3px solid var(--gold);background:linear-gradient(135deg,#E8453A,#B71C1C)!important;color:#FFE9A8;margin:14px 0 6px;font-family:Arial,"Helvetica Neue","Noto Sans TC",sans-serif;font-variant-numeric:lining-nums}
+.big.pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:translateY(-120px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+.draw{margin-top:8px;width:100%;border:0;border-radius:16px;padding:16px;font:700 22px "Noto Serif TC",serif;letter-spacing:6px;color:#fff;background:linear-gradient(135deg,#E8453A,#C1272D);cursor:pointer;box-shadow:0 6px 14px rgba(193,39,45,.4)}
+.draw:disabled{opacity:.5}
+.draw:active:not(:disabled){transform:scale(.98)}
+.info{text-align:center;margin-top:10px;font-size:15px}
+.info b{color:var(--head);font-size:20px}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.c{aspect-ratio:1;border-radius:50%;background:var(--cell);color:var(--ink);opacity:.55;display:flex;align-items:center;justify-content:center;font-family:Arial,"Helvetica Neue","Noto Sans TC",sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:15px}
+.c.on{opacity:1;color:#fff;background:var(--col);box-shadow:inset -2px -3px 4px rgba(0,0,0,.2)}
+.c.last{outline:3px solid var(--gold);outline-offset:1px}
+.hist{font-size:14px;line-height:1.9;text-align:center;word-break:break-all}
+.hist span{display:inline-block;margin:0;color:var(--head);font-family:Arial,"Helvetica Neue","Noto Sans TC",sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:16px}
+h2{margin:0 0 10px;font-size:15px;color:var(--head);text-align:center;letter-spacing:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>北港仁一尾牙賓果機</h1>
+  <div class="sub">福 ・ 年終尾牙 ・ 福</div>
+
+  <div class="card">
+    <div class="set">
+      <span>球數 1 ～</span>
+      <input id="n" type="number" inputmode="numeric" min="1" max="75" value="75">
+      <button class="chip" data-v="30">30</button>
+      <button class="chip" data-v="50">50</button>
+      <button class="chip" data-v="75">75</button>
+      <button class="btn2" id="apply">套用</button>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="cage" id="cage"></div>
+    <div class="big" id="big"><div class="L">本次號碼</div><div class="N">?</div></div>
+    <button class="draw" id="draw">抽 球</button>
+    <div class="info">已抽 <b id="cnt">0</b> 顆　剩餘 <b id="left">75</b> 顆</div>
+  </div>
+
+  <div class="card"><h2>抽出順序</h2><div class="hist" id="hist">尚未開抽</div></div>
+  <div class="card"><h2>號碼表</h2><div class="board" id="board"></div></div>
+  <div class="card" style="text-align:center"><button class="btn2 warn" id="reset">重新開始</button></div>
+</div>
+
+<script>
+const COL={B:'var(--B)',I:'var(--I)',N:'var(--N)',G:'var(--G)',O:'var(--O)'};
+const letter=n=>'BINGO'[Math.min(4,Math.floor((n-1)/15))];
+const $=id=>document.getElementById(id);
+let total=75,drawn=[],busy=false,armed=null;
+
+function save(){try{localStorage.setItem('bingo',JSON.stringify({total,drawn}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('bingo')||'null');if(s&&s.total&&Array.isArray(s.drawn)){total=s.total;drawn=s.drawn}}catch(e){}}
+
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+
+function buildCage(){
+  const cage=$('cage');cage.innerHTML='';
+  const cols=Object.values(COL);
+  for(let i=0;i<14;i++){
+    const m=document.createElement('div');m.className='mini';
+    const r=()=>Math.round((Math.random()*2-1)*82);
+    m.style.cssText=`background:${cols[i%5]};--d:${(1.6+Math.random()*1.4).toFixed(2)}s;--ax:${r()}px;--ay:${r()}px;--bx:${r()}px;--by:${r()}px;--cx:${r()}px;--cy:${r()}px;animation-delay:-${(Math.random()*2).toFixed(2)}s`;
+    cage.appendChild(m);
+  }
+}
+
+function render(){
+  const b=$('board');b.innerHTML='';
+  const last=drawn[drawn.length-1];
+  for(let i=1;i<=total;i++){
+    const c=document.createElement('div');c.className='c';c.textContent=i;
+    if(drawn.includes(i)){c.classList.add('on');c.style.setProperty('--col',COL[letter(i)]);if(i===last)c.classList.add('last')}
+    b.appendChild(c);
+  }
+  $('cnt').textContent=drawn.length;
+  $('left').textContent=total-drawn.length;
+  $('n').value=total;
+  $('hist').innerHTML=drawn.length?drawn.map(n=>`<span style="color:${COL[letter(n)]}">${n}</span>`).join('、'):'尚未開抽';
+  const big=$('big');
+  if(last){big.style.background=COL[letter(last)];big.innerHTML=`<div class="L">本次號碼</div><div class="N">${last}</div>`}
+  else{big.style.background='var(--line)';big.innerHTML='<div class="L">本次號碼</div><div class="N">?</div>'}
+  const done=drawn.length>=total;
+  $('draw').disabled=done||busy;
+  $('draw').textContent=done?'已抽完':'抽 球';
+}
+
+function draw(){
+  if(busy||drawn.length>=total)return;
+  const pool=[];for(let i=1;i<=total;i++)if(!drawn.includes(i))pool.push(i);
+  const pick=pool[rnd(pool.length)];
+  busy=true;$('draw').disabled=true;
+  $('cage').classList.add('shake');
+  $('big').style.background='var(--line)';$('big').innerHTML='<div class="L">本次號碼</div><div class="N">…</div>';
+  setTimeout(()=>{
+    $('cage').classList.remove('shake');
+    drawn.push(pick);save();busy=false;render();
+    const big=$('big');big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop');
+  },1100);
+}
+
+function resetBtn(btn,label,fn){
+  btn.addEventListener('click',()=>{
+    if(drawn.length&&armed!==btn){
+      clearArmed();armed=btn;btn.textContent='再按一次確認';
+      setTimeout(clearArmed,3000);return;
+    }
+    clearArmed();fn();
+  });
+  btn.dataset.label=label;
+}
+function clearArmed(){if(armed){armed.textContent=armed.dataset.label;armed=null}}
+
+function newGame(n){
+  total=Math.max(1,Math.min(75,parseInt(n)||75));drawn=[];save();render();
+}
+
+$('draw').addEventListener('click',draw);
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{$('n').value=c.dataset.v}));
+resetBtn($('apply'),'套用',()=>newGame($('n').value));
+resetBtn($('reset'),'重新開始',()=>newGame(total));
+
+load();buildCage();render();
+</script>
+</body>
+</html>
