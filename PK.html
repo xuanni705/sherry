@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>尾牙比手劃腳大賽</title>
+<meta name="claude:search" content="尾牙比手劃腳出題網頁。先選主題，再點 1 到 20 號看大字題目，可切換上一題與下一題。紅金色派對風格。">
+<style>
+:root{--bg:#8e1622;--card:#fff8e8;--ink:#3a0b10;--gold:#ffd25a;--done:#b9767c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--card);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;text-align:center}
+main{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;padding:3vh 3vw}
+h1{font-size:clamp(34px,6vw,84px);color:var(--gold)}
+.grid{display:grid;gap:1.5vw;width:100%;max-width:1200px;grid-template-columns:repeat(2,1fr)}
+.nums{grid-template-columns:repeat(4,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.nums{grid-template-columns:repeat(5,1fr)}}
+button{font:inherit;font-weight:900;border:0;border-radius:18px;background:var(--card);color:var(--ink);cursor:pointer;padding:.5em .6em;font-size:clamp(24px,3.6vw,52px);box-shadow:0 6px 0 var(--gold)}
+button:focus-visible{outline:5px solid #fff}
+button:disabled{opacity:.3;cursor:default}
+.nums button.done{background:var(--done);box-shadow:none}
+.word{background:var(--card);color:var(--ink);border:10px solid var(--gold);border-radius:32px;width:100%;min-height:44vh;display:flex;align-items:center;justify-content:center;font-weight:900;line-height:1.2;padding:2vw}
+.score{font-size:clamp(30px,4.5vw,64px);font-weight:900;color:var(--gold)}
+.yes{background:#1f8a45;color:#fff}
+.bar{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T={
+"🍎 水果":"蘋果 香蕉 西瓜 葡萄 鳳梨 草莓 芒果 榴槤 檸檬 櫻桃 水蜜桃 奇異果 椰子 木瓜 芭樂 火龍果 荔枝 柳丁 釋迦 百香果",
+"🦴 骨科":"骨折 扭傷 脫臼 落枕 五十肩 媽媽手 網球肘 板機指 腕隧道症候群 椎間盤突出 坐骨神經痛 脊椎側彎 骨質疏鬆 退化性關節炎 足底筋膜炎 拇指外翻 閃到腰 十字韌帶斷裂 痛風 抽筋",
+"🏥 醫院日常":"打針 抽血 照X光 量血壓 打石膏 拆線 換藥 坐輪椅 拄拐杖 推病床 開刀 聽診 復健 冰敷 量體溫 掛號 叫號 吊點滴 戴護腰 寫病歷",
+"🐘 動物":"大象 長頸鹿 猴子 企鵝 袋鼠 螃蟹 章魚 蛇 兔子 獅子 無尾熊 青蛙 公雞 烏龜 蝴蝶 鱷魚 大猩猩 天鵝 蝙蝠 海豹",
+"🏀 運動":"籃球 棒球 游泳 羽毛球 桌球 高爾夫 保齡球 拳擊 瑜伽 衝浪 滑雪 射箭 舉重 跳繩 足球 排球 劍道 攀岩 划船 啦啦隊",
+"👩‍🍳 職業":"廚師 警察 消防員 老師 理髮師 司機 歌手 魔術師 模特兒 攝影師 農夫 漁夫 外送員 空服員 畫家 指揮家 郵差 救生員 調酒師 直播主",
+"🏠 生活動作":"刷牙 洗頭 化妝 擠公車 睡過頭 追垃圾車 自拍 切洋蔥 吃泡麵 曬衣服 拖地 換尿布 打蚊子 塞車 穿絲襪 擠痘痘 夾娃娃 中樂透 手機沒電 加班",
+"🍢 台灣小吃":"珍珠奶茶 臭豆腐 雞排 滷肉飯 蚵仔煎 小籠包 牛肉麵 肉圓 刈包 大腸包小腸 車輪餅 豆花 剉冰 糖葫蘆 鳳梨酥 貢丸湯 蔥抓餅 地瓜球 肉粽 火鍋",
+"🚗 交通工具":"腳踏車 機車 汽車 公車 火車 高鐵 捷運 飛機 直升機 輪船 潛水艇 熱氣球 救護車 消防車 垃圾車 計程車 纜車 三輪車 滑板車 火箭",
+"🎸 樂器":"鋼琴 吉他 小提琴 大提琴 爵士鼓 長笛 直笛 口琴 喇叭 薩克斯風 二胡 古箏 琵琶 木琴 三角鐵 鈴鼓 手風琴 豎琴 嗩吶 鑼"
+};
+const app=document.getElementById('app'),done={};
+let theme,list,i,score=0;
+const el=(tag,text,fn,cls)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e};
+const box=(cls,kids)=>{const d=el('div','',null,cls);d.append(...kids);return d};
+const board=()=>el('div',`目前得分：${score} 分`,null,'score');
+function home(){
+ theme=null;
+ const zero=el('button','分數歸零',()=>{
+  if(zero.dataset.sure){score=0;for(const k in done)delete done[k];home()}
+  else{zero.dataset.sure=1;zero.textContent='再按一次確定歸零'}
+ });
+ app.replaceChildren(el('h1','尾牙比手劃腳大賽'),board(),box('grid',Object.keys(T).map(k=>el('button',k,()=>pick(k)))),zero);
+}
+function pick(k){
+ theme=k;
+ if(!done[k]){done[k]={list:shuffle(T[k].split(' ')),seen:new Set(),ok:new Set()}}
+ list=done[k].list;menu();
+}
+function shuffle(a){for(let x=a.length-1;x>0;x--){const y=Math.random()*(x+1)|0;[a[x],a[y]]=[a[y],a[x]]}return a}
+function menu(){
+ i=null;
+ app.replaceChildren(el('h1',theme),board(),box('grid nums',list.map((w,n)=>el('button',done[theme].ok.has(n)?`${n+1} ✔`:n+1,()=>show(n),done[theme].seen.has(n)?'done':''))),
+ box('bar',[el('button','回主題',home),el('button','重新洗牌',()=>{delete done[theme];pick(theme)})]));
+}
+function show(n){
+ i=n;done[theme].seen.add(n);
+ const w=el('div',list[n],null,'word');
+ w.style.fontSize=`min(${Math.floor(82/list[n].length)}vw, 30vh, 260px)`;
+ const prev=el('button','上一張',()=>show(i-1)),next=el('button','下一張',()=>show(i+1));
+ prev.disabled=n===0;next.disabled=n===list.length-1;
+ const ok=done[theme].ok,go=()=>n<list.length-1?show(n+1):menu();
+ const yes=el('button',ok.has(n)?'✔ 已得分':'✔ 答對 +1',()=>{
+  ok.add(n);score++;show(n);
+  setTimeout(()=>{if(i===n)go()},900);
+ },'yes');
+ yes.disabled=ok.has(n);
+ const pass=el('button','PASS',go);
+ app.replaceChildren(el('h1',`${theme}　第 ${n+1} 題`),board(),box('bar',[yes,pass]),w,box('bar',[prev,el('button','選號碼',menu),next]));
+}
+addEventListener('keydown',e=>{
+ if(i===null||!theme)return;
+ if(e.key==='ArrowRight'&&i<list.length-1)show(i+1);
+ if(e.key==='ArrowLeft'&&i>0)show(i-1);
+ if(e.key==='Escape')menu();
+});
+home();i=null;
+</script>
+</body>
+</html>
